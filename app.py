@@ -2,15 +2,26 @@ import streamlit as st
 import matplotlib.pyplot as plt
 
 st.title("📊 Class 8 Data Literacy: Live Survey")
-st.write("Let's see our class's favorite tech skill!")
+st.write("Enter any 4 categories and adjust values!")
 
-coding = st.slider("Python Coding", 0, 10, 4)
-ai = st.slider("Artificial Intelligence", 0, 10, 5)
-robotics = st.slider("Robotics", 0, 10, 3)
-design = st.slider("Graphic Design", 0, 10, 2)
+col1, col2 = st.columns(2)
 
-labels = ['Coding', 'AI', 'Robotics', 'Design']
-sizes = [coding, ai, robotics, design]
+with col1:
+    item1 = st.text_input("Category 1", "Python Coding")
+    val1 = st.slider(f"{item1} Count", 0, 20, 5)
+    
+    item2 = st.text_input("Category 2", "Artificial Intelligence")
+    val2 = st.slider(f"{item2} Count", 0, 20, 8)
+
+with col2:
+    item3 = st.text_input("Category 3", "Robotics")
+    val3 = st.slider(f"{item3} Count", 0, 20, 4)
+    
+    item4 = st.text_input("Category 4", "Graphic Design")
+    val4 = st.slider(f"{item4} Count", 0, 20, 3)
+
+labels = [item1, item2, item3, item4]
+sizes = [val1, val2, val3, val4]
 colors = ['#ff9999','#66b3ff','#99ff99','#ffcc99']
 
 if sum(sizes) > 0:
@@ -19,4 +30,4 @@ if sum(sizes) > 0:
     ax.axis('equal')
     st.pyplot(fig)
 else:
-    st.warning("Move the sliders above to see the chart!")
+    st.warning("Adjust the sliders to generate the chart!")
