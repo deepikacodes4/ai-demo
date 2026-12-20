@@ -1,7 +1,7 @@
 import streamlit as st
 import matplotlib.pyplot as plt
 
-st.title("📊 Class 8 Data Literacy: Live Survey")
+st.title("📊 Data visualisation:Live Survey")
 st.write("Enter any 4 categories and adjust values!")
 
 col1, col2 = st.columns(2)
